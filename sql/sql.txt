@@ -1,0 +1,50 @@
+-- Drop and recreate with dish_type added
+CREATE TABLE dish_types (
+    id         INT AUTO_INCREMENT PRIMARY KEY,
+    name       VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO dish_types (name) VALUES
+('Indian'), ('Chinese'), ('Italian'), ('Continental'),
+('Mexican'), ('Thai'), ('Mughlai'), ('South Indian'),
+('Fast Food'), ('Beverages');
+
+CREATE TABLE menu_items (
+    id           INT AUTO_INCREMENT PRIMARY KEY,
+    name         VARCHAR(150)  NOT NULL,
+    description  TEXT          NOT NULL,
+    price        DECIMAL(10,2) NOT NULL,
+    image        VARCHAR(255)  NOT NULL,
+    category     VARCHAR(100)  DEFAULT 'Main Course',
+    dish_type_id INT           NOT NULL DEFAULT 1,
+    is_veg       TINYINT(1)    DEFAULT 1,
+    created_at   TIMESTAMP     DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (dish_type_id) REFERENCES dish_types(id)
+);
+
+INSERT INTO menu_items (name, description, price, image, category, dish_type_id, is_veg) VALUES
+('Paneer Tikka Masala',  'Grilled paneer in rich tomato gravy.',            240, 'assets/images/panir.png',         'Main Course', 1, 1),
+('Butter Chicken',       'Creamy tomato-based chicken curry.',               280, 'assets/images/bchicken.png',      'Main Course', 1, 0),
+('Dal Makhani',          'Rich creamy lentils cooked overnight.',            220, 'assets/images/daal.png',          'Main Course', 1, 1),
+('Lamb Rogan Josh',      'Slow-cooked lamb with aromatic spices.',           320, 'assets/images/lamb.png',          'Main Course', 1, 0),
+('Chicken Tikka',        'Grilled chicken marinated in spices.',             300, 'assets/images/chickentikka.png',  'Starters',    1, 0),
+('Samosa',               'Crispy snack filled with spiced potatoes.',         30, 'assets/images/samosa.png',        'Starters',    1, 1),
+('Garlic Naan',          'Soft naan topped with garlic butter.',              70, 'assets/images/naan.png',          'Breads',      1, 1),
+('Gulab Jamun',          'Soft dessert soaked in sugar syrup.',               40, 'assets/images/gulabjamun.png',    'Desserts',    1, 1),
+('Veg Fried Rice',       'Wok-tossed rice with fresh vegetables.',           160, 'assets/images/friedrice.png',     'Main Course', 2, 1),
+('Chicken Manchurian',   'Crispy chicken in tangy manchurian sauce.',        220, 'assets/images/manchurian.png',    'Starters',    2, 0),
+('Hakka Noodles',        'Stir-fried noodles with veggies and sauces.',     180, 'assets/images/noodles.png',       'Main Course', 2, 1),
+('Spring Rolls',         'Crispy rolls stuffed with vegetables.',            120, 'assets/images/springrolls.png',   'Starters',    2, 1),
+('Margherita Pizza',     'Classic pizza with tomato and mozzarella.',        350, 'assets/images/pizza.png',         'Main Course', 3, 1),
+('Pasta Arrabiata',      'Penne in spicy tomato sauce.',                     280, 'assets/images/pasta.png',         'Main Course', 3, 1),
+('Garlic Bread',         'Toasted bread with garlic herb butter.',            90, 'assets/images/garlicbread.png',   'Starters',    3, 1),
+('Tiramisu',             'Classic Italian coffee dessert.',                   200, 'assets/images/tiramisu.png',     'Desserts',    3, 1),
+('Grilled Chicken',      'Herb-marinated grilled chicken breast.',           380, 'assets/images/grilled.png',       'Main Course', 4, 0),
+('Caesar Salad',         'Crisp romaine with caesar dressing.',              220, 'assets/images/salad.png',         'Starters',    4, 1),
+('Beef Steak',           'Prime cut steak with pepper sauce.',               650, 'assets/images/steak.png',         'Main Course', 4, 0),
+('Masala Dosa',          'Crispy dosa with spiced potato filling.',          120, 'assets/images/dosa.png',          'Starters',    8, 1),
+('Idli Sambar',          'Soft idlis served with sambar and chutney.',        80, 'assets/images/idli.png',          'Starters',    8, 1),
+('Filter Coffee',        'Traditional South Indian filter coffee.',           60, 'assets/images/coffee.png',        'Beverages',   8, 1),
+('Mango Lassi',          'Chilled mango yogurt drink.',                       80, 'assets/images/lassi.png',         'Beverages',   1, 1),
+('Fresh Lime Soda',      'Refreshing lime soda with mint.',                   60, 'assets/images/limesoda.png',      'Beverages',   4, 1);
